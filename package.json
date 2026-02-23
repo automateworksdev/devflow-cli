@@ -1,0 +1,56 @@
+{
+  "name": "devflow-cli",
+  "version": "0.1.0",
+  "description": "All-in-One Developer Productivity Tool",
+  "main": "dist/index.js",
+  "bin": {
+    "devflow": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "test": "node tests/test-runner.js",
+    "test:doctor": "node tests/doctor-test.js",
+    "doctor": "node dist/index.js doctor"
+  },
+  "keywords": [
+    "developer-tools",
+    "productivity",
+    "cli",
+    "automation",
+    "workflow"
+  ],
+  "author": "DevFlow CLI Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "chalk": "^5.2.0",
+    "commander": "^11.0.0",
+    "figlet": "^1.6.0",
+    "fs-extra": "^11.1.1",
+    "ora": "^7.0.0"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.test.js",
+      "**/tests/**/*.test.ts"
+    ],
+    "collectCoverageFrom": [
+      "dist/**/*.js",
+      "!dist/**/*.d.ts",
+      "!**/node_modules/**"
+    ]
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

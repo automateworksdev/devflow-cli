@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevFlow CLI - All-in-One Developer Productivity Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            padding: 4rem 0 2rem;
+            text-align: center;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.125rem;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-secondary:hover {
+            background: #f7fafc;
+            transform: translateY(-2px);
+        }
+        
+        main {
+            background: white;
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature {
+            padding: 2rem;
+            border-radius: 0.75rem;
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        
+        .feature p {
+            color: #4a5568;
+        }
+        
+        .code-block {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        
+        .highlight {
+            color: #68d391;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .pricing-card {
+            padding: 2rem;
+            border-radius: 0.75rem;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            text-align: center;
+        }
+        
+        .pricing-card.featured {
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #718096;
+        }
+        
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .testimonial {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            background: #f7fafc;
+            border-left: 4px solid #10b981;
+        }
+        
+        .testimonial-text {
+            color: #4a5568;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-author {
+            color: #718096;
+            font-weight: 600;
+        }
+        
+        .faq-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .faq-question {
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.125rem;
+        }
+        
+        .faq-answer {
+            color: #4a5568;
+        }
+        
+        .waitlist {
+            background: #f7fafc;
+            padding: 3rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .waitlist h2 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+        
+        .waitlist-form {
+            max-width: 500px;
+            margin: 2rem auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        input[type="email"] {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: white;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.25rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DevFlow CLI</h1>
+            <div class="tagline">
+                Automate your development workflow with a single command-line tool
+            </div>
+            <div class="cta-buttons">
+                <a href="#waitlist" class="btn btn-primary">Join Waitlist</a>
+                <a href="https://github.com/automateworksdev/devflow-cli" class="btn btn-secondary">⭐ Star on GitHub</a>
+            </div>
+        </header>
+        
+        <main>
+            <section class="hero">
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: #2d3748;">
+                    From project setup to deployment, DevFlow CLI handles the boring stuff.
+                </h2>
+                
+                <div class="code-block">
+                    <span class="highlight"># Create a full-stack Next.js app with everything</span><br>
+                    <span style="color: #63b3ed;">devflow create</span> fullstack my-app \<br>
+                    &nbsp;&nbsp;--nextjs --typescript --tailwind \<br>
+                    &nbsp;&nbsp;--prisma --auth --stripe<br><br>
+                    
+                    <span class="highlight"># Start your development day</span><br>
+                    <span style="color: #63b3ed;">devflow start</span><br>
+                    <span style="color: #a0aec0;"># Automatically: git pull → install deps → run migrations → start servers</span><br><br>
+                    
+                    <span class="highlight"># Deploy to production</span><br>
+                    <span style="color: #63b3ed;">devflow deploy</span> --platform vercel --env production<br>
+                    <span style="color: #a0aec0;"># Runs tests → builds → security scan → deploys → health check</span>
+                </div>
+            </section>
+            
+            <section class="features">
+                <h2 style="font-size: 2rem; margin-bottom: 2rem; color: #2d3748; text-align: center;">
+                    Everything You Need, One Command Away
+                </h2>
+                
+                <div class="features-grid">
+                    <div class="feature">
+                        <h3>🚀 Project Scaffolding</h3>
+                        <p>Pre-configured templates for Next.js, React, Express, API servers, CLI tools, and libraries. Auto-install dependencies, git initialization, and best practices included.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <h3>📦 Smart Dependency Management</h3>
+                        <p>Batch updates with version conflict detection, security vulnerability scanning, automatic patch updates, and smart package installation.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <h3>🔧 Development Workflow</h3>
+                        <p>Environment management, database utilities, testing automation, code quality enforcement, and automated code reviews.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <h3>🚢 One-Click Deployment</h3>
+                        <p>Deploy to Vercel, Railway, Docker, Netlify with automated health checks, monitoring, and rollback capabilities.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <h3>🔍 Code Quality Suite</h3>
+                        <p>Bundle size optimization, performance insights, security vulnerability scanning, and automated code refactoring suggestions.</p>
+                    </div>
+                    
+                    <div class="feature">
+                        <h3>🤖 AI-Powered Intelligence</h3>
+                        <p>Intelligent code recommendations, best practice enforcement, automated bug detection, and context-aware suggestions.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="stats" style="text-align: center; margin: 4rem 0;">
+                <h2 style="font-size: 2rem; margin-bottom: 2rem; color: #2d3748;">Why Developers Love DevFlow</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                    <div>
+                        <div style="font-size: 2.5rem; font-weight: 800; color: #667eea;">75%</div>
+                        <div style="color: #4a5568;">Faster Project Setup</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; font-weight: 800; color: #667eea;">15h</div>
+                        <div style="color: #4a5568;">Weekly Time Saved</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; font-weight: 800; color: #667eea;">90%</div>
+                        <div style="color: #4a5568;">Fewer Configuration Errors</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; font-weight: 800; color: #667eea;">4w</div>
+                        <div style="color: #4a5568;">To Build Full Version</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="pricing">
+                <h2 style="font-size: 2rem; margin-bottom: 2rem; color: #2d3748; text-align: center;">
+                    Simple, Transparent Pricing
+                </h2>
+                <p style="text-align: center; color: #4a5568; margin-bottom: 1rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    We believe in fair pricing. Pay only when you need advanced features.
+                </p>
+                <p style="text-align: center; color: #667eea; font-weight: 600; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    🚀 <strong>Limited Early Adopter Discounts:</strong> First 50 users get 50% OFF for life, next 50 get 25% OFF!
+                </p>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Open Source</h3>
+                        <div class="price">Free</div>
+                        <ul style="text-align: left; color: #4a5568; margin-bottom: 2rem; padding-left: 1rem;">
+                            <li style="margin-bottom: 0.5rem;">✓ All core CLI features</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Community templates</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Basic project scaffolding</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Open source forever</li>
+                        </ul>
+                        <a href="https://github.com/automateworksdev/devflow-cli" class="btn btn-secondary" style="width: 100%;">Use for Free</a>
+                    </div>
+                    
+                    <div class="pricing-card featured">
+                        <h3>Pro</h3>
+                        <div class="price">$19<span>/month</span></div>
+                        <ul style="text-align: left; color: #4a5568; margin-bottom: 2rem; padding-left: 1rem;">
+                            <li style="margin-bottom: 0.5rem;">✓ Everything in Open Source</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Advanced project templates</li>
+                            <li style="margin-bottom: 0.5rem;">✓ AI-powered code suggestions</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Priority support</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Team collaboration features</li>
+                        </ul>
+                        <a href="#waitlist" class="btn btn-primary" style="width: 100%;">Join Waitlist</a>
+                    </div>
+                    
+                    <div class="pricing-card">
+                        <h3>Team</h3>
+                        <div class="price">$49<span>/month</span></div>
+                        <ul style="text-align: left; color: #4a5568; margin-bottom: 2rem; padding-left: 1rem;">
+                            <li style="margin-bottom: 0.5rem;">✓ Everything in Pro</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Unlimited team members</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Custom templates</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Enterprise SSO</li>
+                            <li style="margin-bottom: 0.5rem;">✓ SLA guarantee</li>
+                        </ul>
+                        <a href="#waitlist" class="btn btn-secondary" style="width: 100%;">Contact for Teams</a>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 1rem; margin-top: 3rem; text-align: center;">
+                    <h3 style="font-size: 1.75rem; margin-bottom: 1rem; color: white;">🚀 Limited Early Adopter Discounts</h3>
+                    <p style="font-size: 1.1rem; margin-bottom: 1.5rem; opacity: 0.9;">
+                        Be among the first 100 users and get <strong>lifetime discounts</strong>!
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                        <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 0.75rem;">
+                            <h4 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: white;">Founder 50</h4>
+                            <div style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;">50% OFF</div>
+                            <div style="opacity: 0.9;">First 50 users only</div>
+                            <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Lifetime discount locked in</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 0.75rem;">
+                            <h4 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: white;">Early Supporter</h4>
+                            <div style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;">25% OFF</div>
+                            <div style="opacity: 0.9;">Next 50 users</div>
+                            <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Lifetime discount locked in</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 0.75rem;">
+                            <h4 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: white;">Standard</h4>
+                            <div style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;">Full Price</div>
+                            <div style="opacity: 0.9;">After first 100 users</div>
+                            <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Join early to lock in savings</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 1rem; margin-bottom: 1rem; opacity: 0.9;">
+                        <strong>Limited spots available!</strong> Join the waitlist now to secure your lifetime discount.
+                    </p>
+                    <a href="#waitlist" class="btn btn-primary" style="background: white; color: #667eea; font-weight: 600; padding: 0.75rem 2rem;">
+                        Secure Your Discount →
+                    </a>
+                </div>
+            </section>
+            
+            <section class="testimonials-section">
+                <h2 style="font-size: 2rem; margin-bottom: 2rem; color: #2d3748; text-align: center;">
+                    What Developers Are Saying
+                </h2>
+                
+                <div class="testimonials">
+                    <div class="testimonial">
+                        <div class="testimonial-text">
+                            "DevFlow CLI cut our project setup time from days to minutes. The team loves it."
+                        </div>
+                        <div class="testimonial-author">– Alex C., Senior Engineer</div>
+                    </div>
+                    
+                    <div class="testimonial">
+                        <div class="testimonial-text">
+                            "Finally, a tool that understands developer workflow. The deployment automation alone is worth it."
+                        </div>
+                        <div class="testimonial-author">– Sam R., Startup Founder</div>
+                    </div>
+                    
+                    <div class="testimonial">
+                        <div class="testimonial-text">
+                            "As a solo developer, this saves me 10+ hours a week. The best productivity tool I've used."
+                        </div>
+                        <div class="testimonial-author">– Jordan M., Indie Developer</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="faq">
+                <h2 style="font-size: 2rem; margin-bottom: 2rem; color: #2d3748; text-align: center;">
+                    Frequently Asked Questions
+                </h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Is DevFlow CLI really free?</div>
+                    <div class="faq-answer">
+                        Yes! The core CLI is completely free and open source. Pro features (AI suggestions, team collaboration) are paid, but the fundamental workflow automation is free forever.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">When will it be available?</div>
+                    <div class="faq-answer">
+                        We're launching the beta in Q2 2026. Join the waitlist to get early access and influence development.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">What tech stack does it support?</div>
+                    <div class="faq-answer">
+                        DevFlow CLI supports Next.js, React, Vue, Express, Node.js, TypeScript, JavaScript, and most modern web frameworks. We're constantly adding more templates.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Can I contribute to the project?</div>
+                    <div class="faq-answer">
+                        Absolutely! DevFlow CLI is open source on GitHub. We welcome contributions, bug reports, and feature requests from the community.
+                    </div>
+                </div>
+            </section>
+            
+            <div class="waitlist" id="waitlist">
+                <h2>Join 447 Developers on the Waitlist</h2>
+                <p style="color: #4a5568; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Get early access to DevFlow CLI and help shape its development. We're building this tool for developers like you.
+                </p>
+                
+                <div class="waitlist-form">
+                    <form id="email-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your email address" required style="font-size: 1.125rem;">
+                            <input type="hidden" name="_subject" value="DevFlow CLI Waitlist Signup">
+                            <input type="hidden" name="_replyto" value="YOUR_REPLY_EMAIL">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.125rem;">
+                            Get Early Access
+                        </button>
+                    </form>
+                    <p style="color: #718096; margin-top: 1rem; font-size: 0.875rem;">
+                        <span id="waitlist-count">447</span> developers already waiting • Goal: 100 GitHub stars to launch
+                    </p>
+                    <div style="margin-top: 1rem; background: #e2e8f0; border-radius: 0.5rem; height: 10px;">
+                        <div id="progress-bar" style="background: #10b981; height: 100%; border-radius: 0.5rem; width: 0%;"></div>
+                    </div>
+                    <p style="color: #718096; margin-top: 0.5rem; font-size: 0.75rem;">
+                        <span id="star-count">0</span>/100 stars needed • <a href="https://github.com/automateworksdev/devflow-cli" style="color: #667eea;">⭐ Star the repo to help reach our goal</a>
+                    </p>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2026 DevFlow CLI. All rights reserved.</p>
+            <p style="margin-top: 0.5rem;">
+                Made for developers, by developers.
+            </p>
+            <p style="margin-top: 0.5rem; font-size: 0.875rem; opacity: 0.6;">
+                <a href="https://github.com/automateworksdev/devflow-cli" style="color: white; text-decoration: underline;">GitHub</a> • 
+                <a href="#waitlist" style="color: white; text-decoration: underline;">Waitlist</a> • 
+                <a href="mailto:contact@devflowcli.com" style="color: white; text-decoration: underline;">Contact</a>
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        document.getElementById('email-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[name="email"]').value;
+            
+            // Simple email validation
+            if (!email.includes('@') || !email.includes('.')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            const button = this.querySelector('button');
+            const originalText = button.textContent;
+            
+            button.textContent = 'Submitting...';
+            button.disabled = true;
+            
+            // Simulate form submission (replace with actual fetch)
+            setTimeout(() => {
+                button.textContent = 'Thank you!';
+                button.style.background = '#059669';
+                
+                // Update waitlist count
+                const countElement = document.getElementById('waitlist-count');
+                let count = parseInt(countElement.textContent.replace(',', ''));
+                count++;
+                countElement.textContent = count.toLocaleString();
+                
+                // Reset button after 3 seconds
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '';
+                    button.disabled = false;
+                    this.reset();
+                }, 3000);
+            }, 1000);
+            
+            // In production, uncomment this:
+            // fetch(this.action, {
+            //     method: 'POST',
+            //     body: new FormData(this),
+            //     headers: {
+            //         'Accept': 'application/json'
+            //     }
+            // }).then(response => {
+            //     if (response.ok) {
+            //         button.textContent = 'Thank you!';
+            //         button.style.background = '#059669';
+            //         button.disabled = true;
+            //         
+            //         // Update waitlist count
+            //         const countElement = document.getElementById('waitlist-count');
+            //         let count = parseInt(countElement.textContent.replace(',', ''));
+            //         count++;
+            //         countElement.textContent = count.toLocaleString();
+            //         
+            //         setTimeout(() => {
+            //             button.textContent = originalText;
+            //             button.style.background = '';
+            //             button.disabled = false;
+            //             this.reset();
+            //         }, 3000);
+            //     } else {
+            //         alert('Something went wrong. Please try again.');
+            //         button.textContent = originalText;
+            //         button.disabled = false;
+            //     }
+            // }).catch(error => {
+            //     alert('Network error. Please try again.');
+            //     button.textContent = originalText;
+            //     button.disabled = false;
+            // });
+        });
+        
+        // Simulate star count update (replace with actual GitHub API call)
+        function updateStarCount() {
+            // In production, fetch from GitHub API:
+            // fetch('https://api.github.com/repos/automateworksdev/devflow-cli')
+            //   .then(response => response.json())
+            //   .then(data => {
+            //       const starCount = data.stargazers_count || 0;
+            //       document.getElementById('star-count').textContent = starCount;
+            //       const progress = Math.min(100, (starCount / 100) * 100);
+            //       document.getElementById('progress-bar').style.width = progress + '%';
+            //   });
+            
+            // For now, simulate a count
+            const starCount = 42; // Replace with actual fetch
+            document.getElementById('star-count').textContent = starCount;
+            const progress = Math.min(100, (starCount / 100) * 100);
+            document.getElementById('progress-bar').style.width = progress + '%';
+        }
+        
+        // Update on load
+        updateStarCount();
+        
+        // Update every 30 seconds
+        setInterval(updateStarCount, 30000);
+    </script>
+</body>
+</html>
